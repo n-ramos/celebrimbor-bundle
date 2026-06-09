@@ -1,0 +1,16 @@
+{% block celebrimbor_page_builder_widget %}
+    {%- set element = editor_element|default('my-page-builder') -%}
+    {#- The web component injects its own hidden <textarea name="..."> synced from
+        the editor state, so the enclosing form submits this field like any other. -#}
+    <{{ element }}
+        data-controller="celebrimbor--page-builder"
+        data-celebrimbor--page-builder-format-value="{{ format }}"
+        data-celebrimbor--page-builder-name-value="{{ full_name }}"
+        data-celebrimbor--page-builder-value-value="{{ value }}"
+        data-celebrimbor--page-builder-tag-value="{{ element }}"
+        {%- if preview_url is not null %}
+        data-celebrimbor--page-builder-preview-url-value="{{ preview_url }}"
+        {%- endif %}
+        {{ block('widget_attributes') }}
+    ></{{ element }}>
+{% endblock %}

@@ -1,0 +1,64 @@
+{
+    "name": "n-ramos/celebrimbor-bundle",
+    "description": "Symfony bundle connecting a Doctrine entity to the Celebrimbor visual page builder, with interface contracts and a Doctrine trait for the model, a Form type wired to Symfony UX/Stimulus, and a Twig per-block preview renderer.",
+    "keywords": [
+        "symfony",
+        "symfony-bundle",
+        "symfony-ux",
+        "stimulus",
+        "page-builder",
+        "celebrimbor",
+        "doctrine"
+    ],
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nicolas Ramos"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "symfony/config": "^6.4|^7.0",
+        "symfony/dependency-injection": "^6.4|^7.0",
+        "symfony/http-kernel": "^6.4|^7.0"
+    },
+    "require-dev": {
+        "doctrine/orm": "^2.19|^3.0",
+        "phpunit/phpunit": "^11.0",
+        "symfony/form": "^6.4|^7.0",
+        "symfony/framework-bundle": "^6.4|^7.0",
+        "symfony/options-resolver": "^6.4|^7.0",
+        "symfony/phpunit-bridge": "^6.4|^7.0",
+        "symfony/twig-bundle": "^6.4|^7.0",
+        "symfony/ux-twig-component": "^2.0",
+        "symfony/validator": "^6.4|^7.0",
+        "twig/twig": "^3.8"
+    },
+    "suggest": {
+        "doctrine/orm": "To use the InteractsWithPageBuilderContent trait that maps the document column.",
+        "symfony/form": "To use the PageBuilderType form field.",
+        "symfony/stimulus-bundle": "To auto-register the @n-ramos/celebrimbor-symfony Stimulus controller via AssetMapper/importmap.",
+        "symfony/twig-bundle": "Required host-side for the preview renderer and form theme (provides the twig service).",
+        "twig/twig": "To use the CelebrimborRenderer per-block Twig preview.",
+        "symfony/validator": "To use the ValidPageDocument constraint guarding stored documents.",
+        "symfony/ux-twig-component": "To use the <twig:Celebrimbor:PageBuilder> component outside a form."
+    },
+    "autoload": {
+        "psr-4": {
+            "NRamos\\CelebrimborBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NRamos\\CelebrimborBundle\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable",
+    "config": {
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,14 @@
+{%- set element = this.editorElement -%}
+<{{ element }}
+    data-controller="celebrimbor--page-builder"
+    data-celebrimbor--page-builder-format-value="{{ this.resolvedFormat }}"
+    {%- if this.name is not null %}
+    data-celebrimbor--page-builder-name-value="{{ this.name }}"
+    {%- endif %}
+    data-celebrimbor--page-builder-value-value="{{ this.valueJson }}"
+    data-celebrimbor--page-builder-tag-value="{{ element }}"
+    {%- if this.previewUrl is not null %}
+    data-celebrimbor--page-builder-preview-url-value="{{ this.previewUrl }}"
+    {%- endif %}
+    {{ attributes }}
+></{{ element }}>

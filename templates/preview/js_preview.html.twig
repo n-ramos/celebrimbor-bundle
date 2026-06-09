@@ -1,0 +1,27 @@
+{#-
+    Default JS preview page. It renders the stored document with the SAME
+    JavaScript renderer the editor uses (no duplicated PHP block rendering).
+
+    Override it in your app at:
+      templates/bundles/CelebrimborBundle/preview/js_preview.html.twig
+    and drop your AssetMapper entry in the `javascripts` block. That entry must
+    call `mountCelebrimborPreview({ registry })` from "@n-ramos/celebrimbor-symfony"
+    with the same registry your editor was defined with.
+-#}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|default('en') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Preview{% endblock %}</title>
+    {% block javascripts %}
+        {#- e.g. {{ importmap('celebrimbor_preview') }} once you create that entrypoint. -#}
+    {% endblock %}
+</head>
+<body>
+    {% block body %}
+        <div id="celebrimbor-preview"></div>
+        <script type="application/json" id="celebrimbor-document">{{ document|json_encode()|raw }}</script>
+    {% endblock %}
+</body>
+</html>
